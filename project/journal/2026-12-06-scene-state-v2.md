@@ -21,3 +21,14 @@ port is an sdk bump plus the proof that it plays the same.
   navigation-arrival pass (42 tests).
 - The hero was recaptured on the v2 build (`wildshard dev` plus
   `wildshard hero`), and the new thumb shows the moonlit fen.
+
+- sdk 0.9.19 (tag fd011816; format 0.87.1, engine 0.1.124, no return
+  witness): `wildshard upgrade` passes check, and the shard tests pass.
+  The census over `out/` finds nothing. Local candidate pins of
+  Brasscap, Glowfen and Nine (never committed) were installed in an
+  engine worktree at plan/wasm-delete 339d20be9, which deletes the v0
+  and v1 hosts. There, every test that names these shards passes
+  (19 of 19), across brain-state-published, declared-kit-tape,
+  lone-restore-no-walls, open-world, pinned-restore-play,
+  released-save-play, script-parity and template-strikes-hurt. On
+  engine main the census lists none of their lines.
