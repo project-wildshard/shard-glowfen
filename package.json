@@ -1,6 +1,6 @@
 {
   "name": "@wildshard/shard-glowfen",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "private": true,
   "description": "Glowfen: a Wildshard shard.",
   "type": "module",
