@@ -1,9 +1,9 @@
 {
   "glowfen": {
-    "version": "0.0.12",
-    "revision": 12,
-    "hash": "99e8218d2da6c605435b63aa4fabe839381c79ab5cc7c238eabb6d63099af78e",
+    "version": "0.0.14",
+    "revision": 14,
+    "hash": "eadef9494782651d19e24038095d3f4f86d4d45a98c76248555dd6048d6ff631",
     "channel": "prod",
-    "commit": "3d4bfb9002cd3375a15fad7f2cab14b91fcfe8c1"
+    "commit": "624e3b72c8584bc775576e0881a157d8af929f75"
   }
 }
