@@ -3,6 +3,7 @@
 // section is a `world.part`; the water's Reflector is a `Water`; the sky's GLSL dome is TSL (`sky.ts`); the lantern bob
 // and lamp waver are `animate(..., flicker(...))`; the fireflies and spores are `Points` that drift and rise. The phone
 // tier is the engine's: it drops the planar mirror and the motes and keeps the nearest 4 lamps by itself.
+import { haPort } from './haPorts';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { animate, drift, flicker, rise, solid, Water, type ShardWorld } from '@wildshard/sdk/scene/author';
@@ -198,12 +199,27 @@ export function raft(part: THREE.Group, M: Materials): void {
 /** FORMAT-PRUNE FP49: the shrine's glow, eased from the lantern run's flags: dim until a lantern is gathered, a step brighter
  *  with each, full once the shrine is lit (`world.field`, format `weather.fields`). The shrine's light follows it. */
 export const GLOW = 'glowfen.glow';
-export function glowField(world: ShardWorld): void {
+/** The glow's resting value, before any lantern (the host field's default). */
+export const GLOW_REST = 0.2;
+const GLOW_RATE = 0.15;
+const glowSteps = (): { when: Condition; value: number }[] => {
   const gathered = LANTERNS.map((_, i) => `glowfen.lantern.${String(i + 1)}`);
-  world.field(GLOW, { quest: 'glowfen.lit', else: 0.2, rate: 0.15, steps: [
+  return [
     { when: { all: ['glowfen.lit'] }, value: 1 },
     ...[6, 5, 4, 3, 2, 1].map((n) => ({ when: { count: { of: gathered, atLeast: n } }, value: Math.round((0.2 + n * 0.12) * 100) / 100 })),
-  ] });
+  ];
+};
+type Condition = { all: string[] } | { count: { of: string[]; atLeast: number } };
+const STILL = { overcast: 0, rain: 0, wet: 0, wind: 0, fog: 0 };
+export function glowField(world: ShardWorld): void {
+  if (!haPort('weather')) { world.field(GLOW, { quest: 'glowfen.lit', else: GLOW_REST, rate: GLOW_RATE, steps: glowSteps() }); return; }
+  // HOST-AUDIT HA9 (switch `weather`): the glow is the climate of one calm plain weather row, the row format's
+  // ha9-weather-climate repair writes from the page feature: one linear channel writing the host field (declared in
+  // shard.ts), one hold per step over the quest's flags, the first step first. The server runs it; the page feature goes.
+  const channel = GLOW.replaceAll('.', '-');
+  world.weather({ id: 'weather', states: [{ id: 'calm', next: 'calm', length: [86400, 86400], numbers: { ...STILL } }], initial: { ...STILL }, soak: 0, dry: 0, modes: [],
+    climate: { channels: [{ id: channel, rest: GLOW_REST, range: [0, 1], ease: GLOW_RATE, easing: 'linear', field: GLOW }],
+      holds: glowSteps().map((step, i) => ({ id: `${channel}.step-${String(i + 1)}`, while: step.when, quest: 'glowfen.lit', values: { [channel]: step.value }, priority: 99 - i })) } });
 }
 
 /** The lantern shrine on its island: a stone ring of six sockets around a rune stone with the great lantern bowl. */
