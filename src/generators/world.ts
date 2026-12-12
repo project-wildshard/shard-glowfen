@@ -214,8 +214,9 @@ const STILL = { overcast: 0, rain: 0, wet: 0, wind: 0, fog: 0 };
 export function glowField(world: ShardWorld): void {
   if (!haPort('weather')) { world.field(GLOW, { quest: 'glowfen.lit', else: GLOW_REST, rate: GLOW_RATE, steps: glowSteps() }); return; }
   // HOST-AUDIT HA9 (switch `weather`): the glow is the climate of one calm plain weather row, the row format's
-  // ha9-weather-climate repair writes from the page feature: one linear channel writing the host field (declared in
-  // shard.ts), one hold per step over the quest's flags, the first step first. The server runs it; the page feature goes.
+  // ha9-weather-climate repair writes from the page feature: one linear channel writing the host field (sdk 0.10.10
+  // declares it from the channel, at the id and range world.field gave it), one hold per step over the quest's flags,
+  // the first step first. The server runs it; the page feature goes.
   const channel = GLOW.replaceAll('.', '-');
   world.weather({ id: 'weather', states: [{ id: 'calm', next: 'calm', length: [86400, 86400], numbers: { ...STILL } }], initial: { ...STILL }, soak: 0, dry: 0, modes: [],
     climate: { channels: [{ id: channel, rest: GLOW_REST, range: [0, 1], ease: GLOW_RATE, easing: 'linear', field: GLOW }],
