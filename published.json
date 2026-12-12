@@ -1,9 +1,9 @@
 {
   "glowfen": {
-    "version": "0.0.14",
-    "revision": 14,
-    "hash": "eadef9494782651d19e24038095d3f4f86d4d45a98c76248555dd6048d6ff631",
-    "channel": "prod",
-    "commit": "624e3b72c8584bc775576e0881a157d8af929f75"
+    "version": "0.0.15",
+    "revision": 15,
+    "hash": "557ce37fefa5ca0f565874b72b3c7670f65ef1f15b7e9e84104dbb8b33a8a9b4",
+    "channel": "staging",
+    "commit": "f5ba8c016b26eb8e20af7f5d32fa2a27cdb46c81"
   }
 }
