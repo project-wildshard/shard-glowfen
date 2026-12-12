@@ -3,10 +3,11 @@
 // separated) names it, or when it is in ON below. Off, the build is byte for byte the shipped one.
 export type HaPort = 'weather';
 
-const ON: ReadonlySet<HaPort> = new Set<HaPort>();
+const ON: ReadonlySet<HaPort> = new Set<HaPort>(['weather']);
 
 /** Whether a HOST-AUDIT port is switched on for this build. */
 export function haPort(port: HaPort): boolean {
   if (ON.has(port)) return true;
-  return (process.env['WS_HA_PORTS'] ?? '').split(',').map((name): string => name.trim()).includes(port);
+  const { WS_HA_PORTS: named = '' } = process.env;
+  return named.split(',').map((name): string => name.trim()).includes(port);
 }
